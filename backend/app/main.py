@@ -80,6 +80,18 @@ def create_app() -> FastAPI:
 
     register_exception_handlers(app)
 
+    @app.get("/")
+    async def root():
+        return {
+            "service": settings.APP_NAME,
+            "version": settings.APP_VERSION,
+            "status": "ok",
+            "docs": "/docs",
+            "health": "/api/health",
+            "demo_match": "/api/matches/demo",
+            "websocket": "/ws?matchId=demo&since=0",
+        }
+
     # Register REST API routes
     app.include_router(health.router)
     app.include_router(auth.router)

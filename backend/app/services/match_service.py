@@ -284,7 +284,7 @@ async def get_match_detail(session: AsyncSession, id_or_identifier: str) -> Matc
         )
         recent_rows = list((await session.execute(recent_stmt)).scalars().all())
         recent_rows_asc = list(reversed(recent_rows))
-        recent_balls_out = [serialize_ball(b, match.match_identifier) for b in recent_rows[-30:]]
+        recent_balls_out = [serialize_ball(b, match.match_identifier) for b in recent_rows_asc[-30:]]
 
         overs_grouped: Dict[int, List[Ball]] = defaultdict(list)
         for b in recent_rows_asc:
