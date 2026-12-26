@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 230, 118, 0.08), transparent),
+      linear-gradient(180deg, #050911 0%, #070c17 100%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a101d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #22304d;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334770;
+  }
+}
+
+@layer components {
+  .kb-card {
+    @apply rounded-2xl border border-slate-800/80 bg-navy-800/80 backdrop-blur-sm;
+  }
+  .kb-card-elevated {
+    @apply rounded-2xl border border-slate-700/70 bg-navy-700/70 backdrop-blur-md;
+  }
+  .kb-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-electric-500 px-4 py-2.5 text-sm font-semibold text-navy-950 transition hover:bg-electric-400 focus:outline-none focus:ring-2 focus:ring-electric-500/60 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .kb-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-navy-800 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-slate-500/50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .kb-input {
+    @apply w-full rounded-xl border border-slate-700/80 bg-navy-900 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition focus:border-electric-500 focus:outline-none focus:ring-2 focus:ring-electric-500/20;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
