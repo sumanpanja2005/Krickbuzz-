@@ -45,7 +45,7 @@ Krikbuzz Live is engineered to solve real-world live sports broadcasting challen
 flowchart LR
     subgraph Clients["Browser / Mobile Clients"]
         UI["React + Vite + Tailwind UI"]
-        WS_C["Native WebSocket Client\n(seq dedupe + backoff)"]
+        WS_C["Native WebSocket Client (seq dedupe + backoff)"]
     end
 
     subgraph Edge["Reverse Proxy"]
@@ -53,15 +53,15 @@ flowchart LR
     end
 
     subgraph Backend["FastAPI Cluster (N Instances)"]
-        API["REST API Routes\n(Auth, Matches, Predictions, Chat, Ask)"]
-        WSM["WebSocket Manager\n(Race-safe Replay Buffer)"]
-        SIM["Cricket Simulator\n(Leader Lock via Redis SET NX EX)"]
-        AI["Async AI Services\n(Gemini + Deterministic Fallback)"]
+        API["REST API Routes (Auth, Matches, Predictions, Chat, Ask)"]
+        WSM["WebSocket Manager (Race-safe Replay Buffer)"]
+        SIM["Cricket Simulator (Leader Lock via Redis SET NX EX)"]
+        AI["Async AI Services (Gemini + Deterministic Fallback)"]
     end
 
     subgraph Data["State & Messaging"]
-        PG[("PostgreSQL\n(Source of Truth)")]
-        RD[("Redis Pub/Sub\n& Leader Lock")]
+        PG[("PostgreSQL - Source of Truth")]
+        RD[("Redis Pub/Sub and Leader Lock")]
         GM["Google Gemini API"]
     end
 
