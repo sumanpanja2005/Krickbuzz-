@@ -1,7 +1,18 @@
 from functools import lru_cache
 from typing import List
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def normalize_async_database_url(url: str) -> str:
+    """Convert Render/Heroku postgres:// or postgresql:// URLs to asyncpg format."""
+    cleaned = url.strip()
+    if cleaned.startswith("postgres://"):
+        return "postgresql+asyncpg://" + cleaned[len("postgres://"):]
+    if cleaned.startswith("postgresql://") and not cleaned.startswith("postgresql+"):
+        return "postgresql+asyncpg://" + cleaned[len("postgresql://"):]
+    return cleaned
 
 
 class Settings(BaseSettings):
@@ -24,6 +35,11 @@ class Settings(BaseSettings):
     DB_ECHO: bool = False
     DB_POOL_SIZE: int = 10
     DB_MAX_OVERFLOW: int = 20
+
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def _normalize_db_url(cls, value: str) -> str:
+        return normalize_async_database_url(str(value)) if value else value
 
     # Auth / JWT
     JWT_SECRET: str = "dev-only-insecure-secret-change-in-production-krikbuzz-2026"
